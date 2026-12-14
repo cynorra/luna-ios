@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../content.dart';
 import '../model.dart';
+import '../shots.dart';
 import '../strings.dart';
 import '../theme.dart';
 
@@ -15,7 +16,7 @@ class CupScreen extends StatefulWidget {
 
 class _CupScreenState extends State<CupScreen> {
   File? _photo;
-  final _marked = <int>[];
+  final _marked = <int>[if (screenshotMode && shot == 'cup') ...[0, 5, 9]];
 
   Future<void> _add(ImageSource source) async {
     final messenger = ScaffoldMessenger.of(context);

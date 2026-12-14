@@ -1,4 +1,5 @@
 import 'dart:io' show Directory, File;
+import 'content.dart';
 import 'model.dart';
 
 /// Store screenshot mode: only in simulator builds made with SHOTS=true.
@@ -23,6 +24,11 @@ final shotLanguage = _setting(1);
 Future<void> prepareShots(Model model) async {
   await model.deleteAll();
   await model.setLanguage(shotLanguage == 'tr' ? 'tr' : 'en');
+  final today = await model.draw();
+  for (var i = 1; i < 6; i++) {
+    final date = model.now().subtract(Duration(days: i));
+    model.days[dayKey(date)] = Day(card: (today.card + i * 7) % cards.length, mood: 2 + i % 3, check: i % 4 == 0 ? 1 : 0);
+  }
   await model.update((day) => day.mood = 3);
   await model.addCup([0, 5, 9]);
   await model.addCup([0, 3]);
