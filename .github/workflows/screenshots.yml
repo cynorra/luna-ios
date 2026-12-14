@@ -30,7 +30,7 @@ jobs:
           UDID=$(xcrun simctl create shots "iPhone 17 Pro Max")
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID"
-          sleep 90 # let the first-boot notifications pass
+          sleep 300 # let the first-boot notifications pass
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4
           xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
           for lang in tr en; do
