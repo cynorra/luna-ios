@@ -54,6 +54,7 @@ const _texts = <String, List<String>>{
   'reminder_title': ['Your ritual is waiting', 'Ritüelin seni bekliyor'],
   'reminder_body': ['Take a quiet minute for today.', 'Bugün için sakin bir dakika ayır.'],
   'privacy': ['Privacy policy', 'Gizlilik politikası'],
+  'contact': ['Contact support', 'Destek ile iletişim'],
   'ad_privacy': ['Ad privacy choices', 'Reklam gizlilik tercihleri'],
   'delete_all': ['Delete all my data', 'Tüm verilerimi sil'],
   'delete_body': ['Journal, notes and cup photos on this phone are removed for good.', 'Bu telefondaki defter, notlar ve fincan fotoğrafları kalıcı olarak silinir.'],

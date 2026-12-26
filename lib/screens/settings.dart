@@ -60,7 +60,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           SwitchListTile(title: Text(t('reminder')), value: model.prefs.getBool('reminder') ?? false, onChanged: _reminder),
           ListTile(title: Text(t('privacy')), onTap: () => launchUrl(Uri.parse(privacyUrl), mode: LaunchMode.externalApplication)),
-          ListTile(title: Text(t('ad_privacy')), onTap: Ads.showPrivacyOptions),
+          if (Ads.privacyOptionsRequired) ListTile(title: Text(t('ad_privacy')), onTap: Ads.showPrivacyOptions),
+          ListTile(title: Text(t('contact')), onTap: () => launchUrl(Uri(scheme: 'mailto', path: supportEmail, query: 'subject=Luna'))),
           ListTile(title: Text(t('delete_all'), style: const TextStyle(color: bad)), onTap: _delete),
         ]),
       );
