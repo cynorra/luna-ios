@@ -45,6 +45,7 @@ jobs:
       - name: Prepare the Xcode project
         run: |
           flutter build ios --config-only --release --no-codesign --build-number="$GITHUB_RUN_NUMBER"
+          ruby ios/add_localized_names.rb
           (cd ios && pod install)
 
       - name: Import signing certificate and profile
